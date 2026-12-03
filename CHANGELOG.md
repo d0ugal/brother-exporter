@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.12.129](https://github.com/d0ugal/brother-exporter/compare/v1.12.128...v1.12.129) (2026-12-03)
+
+
+### Bug Fixes
+
+* Update google.golang.org/genproto/googleapis/api digest to 22e8acf ([ce136c4](https://github.com/d0ugal/brother-exporter/commit/ce136c46f1788cb6faee4dd30c7d1b94d4af3996))
+* Update google.golang.org/genproto/googleapis/api digest to 28d205f ([68a9bf5](https://github.com/d0ugal/brother-exporter/commit/68a9bf5be1b46658410025ed1ec987e20043a32a))
+* Update google.golang.org/genproto/googleapis/rpc digest to 22e8acf ([efe2392](https://github.com/d0ugal/brother-exporter/commit/efe23923fabe805c15e60f969e47345888a7e541))
+* Update google.golang.org/genproto/googleapis/rpc digest to 28d205f ([c4c4477](https://github.com/d0ugal/brother-exporter/commit/c4c447737b275d0e18ad2fe2ec8d86f239139346))
+* Update google.golang.org/genproto/googleapis/rpc digest to 828f6ef ([db8a01b](https://github.com/d0ugal/brother-exporter/commit/db8a01b6d579f9b23e8f6363bc8f4f4b965816f7))
+
 ## [1.12.128](https://github.com/d0ugal/brother-exporter/compare/v1.12.127...v1.12.128) (2026-12-01)
 
 
