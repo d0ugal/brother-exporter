@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.12.131](https://github.com/d0ugal/brother-exporter/compare/v1.12.130...v1.12.131) (2026-12-05)
+
+
+### Bug Fixes
+
+* Update module golang.org/x/crypto to v0.60.0 ([cb1f548](https://github.com/d0ugal/brother-exporter/commit/cb1f5480c1e3597c977cbb8d79ac2bd45ccaa261))
+
 ## [1.12.130](https://github.com/d0ugal/brother-exporter/compare/v1.12.129...v1.12.130) (2026-12-04)
 
 
