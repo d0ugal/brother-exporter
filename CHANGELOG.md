@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.12.132](https://github.com/d0ugal/brother-exporter/compare/v1.12.131...v1.12.132) (2026-12-09)
+
+
+### Bug Fixes
+
+* Update go toolchain directive to v1.27.5 ([5dff11e](https://github.com/d0ugal/brother-exporter/commit/5dff11ebad04d0bc48b5d347520ad70b367b6010))
+* Update google.golang.org/genproto/googleapis/api digest to ec42e8b ([d6a56b3](https://github.com/d0ugal/brother-exporter/commit/d6a56b3c8bc59053b4d39a11e383326fd83a72af))
+* Update google.golang.org/genproto/googleapis/rpc digest to ec42e8b ([53eb777](https://github.com/d0ugal/brother-exporter/commit/53eb777c9ebdfb35e29f3ab43d81ef7fc5210018))
+* Update module github.com/bytedance/sonic to v1.16.0 ([59bf961](https://github.com/d0ugal/brother-exporter/commit/59bf961579a2422ea7b2af2ee81e87bb6ed12ca8))
+
 ## [1.12.131](https://github.com/d0ugal/brother-exporter/compare/v1.12.130...v1.12.131) (2026-12-08)
 
 
