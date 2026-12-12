@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.12.133](https://github.com/d0ugal/brother-exporter/compare/v1.12.132...v1.12.133) (2026-12-12)
+
+
+### Bug Fixes
+
+* Update module go.mongodb.org/mongo-driver/v2 to v2.11.0 ([5af7a57](https://github.com/d0ugal/brother-exporter/commit/5af7a57f6bf3d3ca869cd54a2fe8ecb370e90635))
+* Update module go.opentelemetry.io/proto/otlp to v1.12.0 ([ae77fd2](https://github.com/d0ugal/brother-exporter/commit/ae77fd2e51570215c4ee8ac3bc0ef3c46c0147ea))
+* Update module golang.org/x/arch to v0.34.0 ([766e351](https://github.com/d0ugal/brother-exporter/commit/766e3512083ff0bf8ee23d941282e2262fcceb9b))
+* Update module golang.org/x/crypto to v0.61.0 ([85f6ec2](https://github.com/d0ugal/brother-exporter/commit/85f6ec2b0626fcb75d38a028cce064125cbe8681))
+* Update module golang.org/x/net to v0.65.0 ([fbef563](https://github.com/d0ugal/brother-exporter/commit/fbef5634219d4e92ea4da586da73e6a4bfc03a94))
+* Update module google.golang.org/grpc to v1.85.1 ([94ebef3](https://github.com/d0ugal/brother-exporter/commit/94ebef3618db21e3a882b503da4a5ff1c85981f0))
+* Update module google.golang.org/grpc to v1.86.0 ([f57e384](https://github.com/d0ugal/brother-exporter/commit/f57e3845410f5c6f9c1dd3f6f8d80075a28b3780))
+
 ## [1.12.132](https://github.com/d0ugal/brother-exporter/compare/v1.12.131...v1.12.132) (2026-12-09)
 
 
