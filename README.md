@@ -6,33 +6,37 @@ A Prometheus exporter for Brother printers that collects metrics via SNMP.
 
 ## Metrics
 
-### Printer Information
-- `brother_printer_info` - Printer model, serial, firmware, and type information
-
-### Connection Status
-- `brother_printer_connection_status` - SNMP connection status (1 = connected, 0 = disconnected)
-- `brother_printer_connection_errors_total` - Total connection errors by type
-
-### Printer Status
-- `brother_printer_status` - Printer operational status
-
-### Consumable Levels (Laser Printers)
-- `brother_toner_level_percent` - Toner level percentage by color
-- `brother_toner_status` - Toner status (ok/low/empty) by color
-- `brother_drum_level_percent` - Drum level percentage by color
-- `brother_drum_status` - Drum status (ok/low/empty) by color
-
-### Consumable Levels (Inkjet Printers)
-- `brother_ink_level_percent` - Ink level percentage by color
-- `brother_ink_status` - Ink status (ok/low/empty) by color
-
-### Paper Tray
-- `brother_paper_tray_status` - Paper tray status by tray
-
-### Page Counters
-- `brother_page_count_total` - Total pages printed
-- `brother_page_count_black_total` - Black pages printed
-- `brother_page_count_color_total` - Color pages printed
+| Metric | Type | Labels | Description |
+| --- | --- | --- | --- |
+| `brother_printer_connection_status` | gauge | `host` | Brother host connection status (1=connected, 0=disconnected) |
+| `brother_printer_connection_errors_total` | counter | `host`, `error_type` | Total number of connection errors to Brother host |
+| `brother_printer_info` | gauge | `host`, `model`, `serial`, `firmware`, `type`, `mac` | Information about the Brother host |
+| `brother_printer_restart_timestamp` | gauge | `host` | Unix timestamp when Brother host was last restarted (use time() - brother_printer_restart_timestamp for uptime) |
+| `brother_printer_status` | gauge | `host`, `status` | Brother host status (1=ready, 0=not_ready) |
+| `brother_printer_toner_level_percent` | gauge | `host`, `color` | Brother host toner level percentage |
+| `brother_printer_toner_status` | gauge | `host`, `color`, `status` | Brother host toner status (1=ok, 0=low/empty) |
+| `brother_printer_ink_level_percent` | gauge | `host`, `color` | Brother host ink level percentage |
+| `brother_printer_ink_status` | gauge | `host`, `color`, `status` | Brother host ink status (1=ok, 0=low/empty) |
+| `brother_printer_drum_level_percent` | gauge | `host`, `color` | Brother host drum level percentage |
+| `brother_printer_drum_status` | gauge | `host`, `color`, `status` | Brother host drum status (1=ok, 0=low/empty) |
+| `brother_printer_paper_tray_status` | gauge | `host`, `tray`, `status` | Brother host paper tray status (1=ok, 0=empty/error) |
+| `brother_printer_pages` | gauge | `host` | Total number of pages printed |
+| `brother_printer_page_count_black` | gauge | `host` | Number of black pages printed |
+| `brother_printer_page_count_color` | gauge | `host` | Number of color pages printed |
+| `brother_printer_page_count_duplex` | gauge | `host` | Number of duplex pages printed |
+| `brother_printer_page_count_drum_black` | gauge | `host` | Number of pages printed with black drum |
+| `brother_printer_page_count_drum_cyan` | gauge | `host` | Number of pages printed with cyan drum |
+| `brother_printer_page_count_drum_magenta` | gauge | `host` | Number of pages printed with magenta drum |
+| `brother_printer_page_count_drum_yellow` | gauge | `host` | Number of pages printed with yellow drum |
+| `brother_printer_belt_unit_remaining_pages` | gauge | `host` | Belt unit remaining pages |
+| `brother_printer_fuser_unit_remaining_pages` | gauge | `host` | Fuser unit remaining pages |
+| `brother_printer_laser_unit_remaining_pages` | gauge | `host` | Laser unit remaining pages |
+| `brother_printer_paper_feeding_kit_remaining_pages` | gauge | `host` | Paper feeding kit remaining pages |
+| `brother_printer_belt_unit_remaining_percent` | gauge | `host` | Belt unit remaining percentage |
+| `brother_printer_fuser_unit_remaining_percent` | gauge | `host` | Fuser unit remaining percentage |
+| `brother_printer_laser_unit_remaining_percent` | gauge | `host` | Laser unit remaining percentage |
+| `brother_printer_paper_feeding_kit_remaining_percent` | gauge | `host` | Paper feeding kit remaining percentage |
+| `brother_printer_maintenance_count_total` | counter | `host`, `operation` | Total number of maintenance operations |
 
 ### Endpoints
 - `GET /`: HTML dashboard with service status and metrics information
