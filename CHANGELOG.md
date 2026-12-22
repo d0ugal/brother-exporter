@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.12.134](https://github.com/d0ugal/brother-exporter/compare/v1.12.133...v1.12.134) (2026-12-22)
+
+
+### Bug Fixes
+
+* Update google.golang.org/genproto/googleapis/api digest to 5f09e1c ([565f01e](https://github.com/d0ugal/brother-exporter/commit/565f01e56f74db0bcfd17d5ef57dbf193f994450))
+* Update google.golang.org/genproto/googleapis/api digest to 6871568 ([8081cc3](https://github.com/d0ugal/brother-exporter/commit/8081cc389aa9c3f06c95d6e2e483d19379bb9755))
+* Update google.golang.org/genproto/googleapis/rpc digest to 5f09e1c ([2f9e259](https://github.com/d0ugal/brother-exporter/commit/2f9e25984465393b928e56aaaa6c730dad6f8326))
+* Update module github.com/gabriel-vasile/mimetype to v1.4.17 ([58af163](https://github.com/d0ugal/brother-exporter/commit/58af16399b2775fe47c723918bb335bf0358c6c4))
+* Update module github.com/grpc-ecosystem/grpc-gateway/v2 to v2.35.0 ([f14de45](https://github.com/d0ugal/brother-exporter/commit/f14de45e7227b06c560bebb0967b85205a2b6b91))
+* Update module github.com/klauspost/compress to v1.21.0 ([2f4db4b](https://github.com/d0ugal/brother-exporter/commit/2f4db4b30cb7c09d9d9d026a36ba6f48f5e001ba))
+* Update module github.com/quic-go/quic-go to v0.67.0 ([94a9944](https://github.com/d0ugal/brother-exporter/commit/94a9944d286035562298754c0a4e4883bcf0adc2))
+* Update module golang.org/x/crypto to v0.62.0 ([a0b99ab](https://github.com/d0ugal/brother-exporter/commit/a0b99abf35c1afa09d5ccda905b7877bc3e0fd06))
+
 ## [1.12.133](https://github.com/d0ugal/brother-exporter/compare/v1.12.132...v1.12.133) (2026-12-12)
 
 
