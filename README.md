@@ -160,6 +160,12 @@ The Brother printer must have SNMP enabled with the following settings:
 4. Set the community string (default: "public")
 5. Save settings
 
+## Grafana Dashboard
+
+![Brother Exporter dashboard](dashboards/brother-exporter.png)
+
+An example dashboard is in [`dashboards/brother-exporter.json`](dashboards/brother-exporter.json). In Grafana, go to **Dashboards > New > Import**, upload the file and choose your Prometheus-compatible data source. The `job` variable is filled in from your scrape configuration.
+
 ## Development
 
 ### Building
