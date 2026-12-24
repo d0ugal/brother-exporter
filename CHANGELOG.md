@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.12.135](https://github.com/d0ugal/brother-exporter/compare/v1.12.134...v1.12.135) (2026-12-24)
+
+
+### Bug Fixes
+
+* Update module github.com/cenkalti/backoff/v7 to v7.1.1 ([52e1b03](https://github.com/d0ugal/brother-exporter/commit/52e1b0348cec10125fc394b477f28cced156090c))
+* Update module github.com/grafana/pyroscope-go/godeltaprof to v0.1.13 ([7cdbf8c](https://github.com/d0ugal/brother-exporter/commit/7cdbf8c9e1bf3edd6bf8c2e5ee06a30250e8640c))
+* Update module github.com/pandatix/go-abnf to v0.6.0 ([e3068d2](https://github.com/d0ugal/brother-exporter/commit/e3068d2ef7b6d4f2b90aac756aaa8fb299c39e4f))
+* Update module github.com/prometheus/common to v0.75.0 ([455d3f9](https://github.com/d0ugal/brother-exporter/commit/455d3f9391e8a9e6bd18ccf06cfbd8980f2988e8))
+
 ## [1.12.134](https://github.com/d0ugal/brother-exporter/compare/v1.12.133...v1.12.134) (2026-12-22)
 
 
