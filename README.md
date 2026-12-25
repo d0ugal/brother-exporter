@@ -2,7 +2,7 @@
 
 A Prometheus exporter for Brother printers that collects metrics via SNMP.
 
-**Image**: `ghcr.io/d0ugal/brother-exporter:v1.12.134`
+**Image**: `ghcr.io/d0ugal/brother-exporter:v1.12.135`
 
 ## Metrics
 
@@ -51,7 +51,7 @@ A Prometheus exporter for Brother printers that collects metrics via SNMP.
 version: '3.8'
 services:
   brother-exporter:
-    image: ghcr.io/d0ugal/brother-exporter:v1.12.134
+    image: ghcr.io/d0ugal/brother-exporter:v1.12.135
     ports:
       - "8080:8080"
     environment:
@@ -96,7 +96,7 @@ printer:
 version: '3.8'
 services:
   brother-exporter:
-    image: ghcr.io/d0ugal/brother-exporter:v1.12.134
+    image: ghcr.io/d0ugal/brother-exporter:v1.12.135
     ports:
       - "8080:8080"
     environment:
@@ -125,7 +125,7 @@ spec:
     spec:
       containers:
       - name: brother-exporter
-        image: ghcr.io/d0ugal/brother-exporter:v1.12.134
+        image: ghcr.io/d0ugal/brother-exporter:v1.12.135
         ports:
         - containerPort: 8080
         env:
