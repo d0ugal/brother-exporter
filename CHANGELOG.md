@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.12.136](https://github.com/d0ugal/brother-exporter/compare/v1.12.135...v1.12.136) (2026-12-26)
+
+
+### Bug Fixes
+
+* Update module github.com/bytedance/gopkg to v0.2.0 ([3713ffe](https://github.com/d0ugal/brother-exporter/commit/3713ffeff661f70deda8b085f1fb485f42e23c1f))
+* Update module github.com/cenkalti/backoff/v7 to v7.1.3 ([788bcca](https://github.com/d0ugal/brother-exporter/commit/788bcca1f6d0f217392bc698f604dc0854482aa9))
+* Update module github.com/gin-gonic/gin to v1.13.0 ([862bc86](https://github.com/d0ugal/brother-exporter/commit/862bc86f6b9fe29e56e9525242038154034bc109))
+
 ## [1.12.135](https://github.com/d0ugal/brother-exporter/compare/v1.12.134...v1.12.135) (2026-12-24)
 
 
