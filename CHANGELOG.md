@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.12.137](https://github.com/d0ugal/brother-exporter/compare/v1.12.136...v1.12.137) (2026-12-27)
+
+
+### Bug Fixes
+
+* Update module github.com/cenkalti/backoff/v7 to v7.1.4 ([5a670e0](https://github.com/d0ugal/brother-exporter/commit/5a670e067181ffb2a0c7fc32e701425379815c95))
+
 ## [1.12.136](https://github.com/d0ugal/brother-exporter/compare/v1.12.135...v1.12.136) (2026-12-26)
 
 
