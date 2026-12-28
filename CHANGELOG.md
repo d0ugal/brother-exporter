@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.12.138](https://github.com/d0ugal/brother-exporter/compare/v1.12.137...v1.12.138) (2026-12-28)
+
+
+### Bug Fixes
+
+* Update module github.com/cenkalti/backoff/v7 to v7.1.5 ([fde9b00](https://github.com/d0ugal/brother-exporter/commit/fde9b008268170aab276f69d37c188496aa00902))
+* Update module github.com/d0ugal/promexporter to v1.14.79 ([66795dd](https://github.com/d0ugal/brother-exporter/commit/66795dd1a927ce204adaa252967ddf5edb5af0de))
+
 ## [1.12.137](https://github.com/d0ugal/brother-exporter/compare/v1.12.136...v1.12.137) (2026-12-27)
 
 
