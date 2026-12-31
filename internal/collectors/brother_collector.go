@@ -90,15 +90,21 @@ func calculateStatusFromLevel(level float64) (status string, statusValue float64
 	status = "ok"
 	statusValue = 1.0
 
-	if level < BrotherLowThreshold {
-		status = "low"
-		statusValue = 0.0
-	} else if level == 0 {
+	if level == 0 {
 		status = "empty"
+		statusValue = 0.0
+	} else if level < BrotherLowThreshold {
+		status = "low"
 		statusValue = 0.0
 	}
 
 	return status, statusValue
+}
+
+// setColorStatus replaces a consumable's status series, as status is a label.
+func (bc *BrotherCollector) setColorStatus(metric *prometheus.GaugeVec, color, status string, value float64) {
+	metric.DeletePartialMatch(prometheus.Labels{"host": bc.config.Printer.Host, "color": color})
+	metric.With(prometheus.Labels{"host": bc.config.Printer.Host, "color": color, "status": status}).Set(value)
 }
 
 // handleCollectionError is a helper function for the repetitive error handling pattern in collectMetrics
@@ -206,11 +212,7 @@ func (bc *BrotherCollector) collectColorLevelsWithStatus(ctx context.Context, oi
 			// Set status based on level
 			status, statusValue := calculateStatusFromLevel(percentage)
 
-			statusMetric.With(prometheus.Labels{
-				"host":   bc.config.Printer.Host,
-				"color":  color,
-				"status": status,
-			}).Set(statusValue)
+			bc.setColorStatus(statusMetric, color, status, statusValue)
 
 			colorsCollected++
 
@@ -261,7 +263,7 @@ const (
 	OIDBrotherBase = "1.3.6.1.4.1.2435"
 
 	// OIDPrinterStatus is the printer status OID
-	OIDPrinterStatus = "1.3.6.1.2.1.25.3.2.1.5.1"
+	OIDPrinterStatus = "1.3.6.1.2.1.25.3.5.1.1.1" // hrPrinterStatus
 
 	// OIDBrotherConsumableInfo and related OIDs are Brother-specific consumable OIDs (these work better than standard MIB)
 	OIDBrotherConsumableInfo  = "1.3.6.1.4.1.2435.2.3.9.4.2.1.5.5.1.0"  // Consumable info
@@ -851,6 +853,7 @@ func (bc *BrotherCollector) collectPrinterStatus(ctx context.Context) error {
 
 		parseDuration := time.Since(parseStart)
 
+		bc.metrics.PrinterStatus.DeletePartialMatch(prometheus.Labels{"host": bc.config.Printer.Host})
 		bc.metrics.PrinterStatus.With(prometheus.Labels{
 			"host":   bc.config.Printer.Host,
 			"status": statusStr,
@@ -1169,11 +1172,7 @@ func (bc *BrotherCollector) collectBrotherMaintenanceData(ctx context.Context) e
 		// Set toner status based on level
 		status, statusValue := calculateStatusFromLevel(float64(level))
 
-		bc.metrics.TonerStatus.With(prometheus.Labels{
-			"host":   bc.config.Printer.Host,
-			"color":  color,
-			"status": status,
-		}).Set(statusValue)
+		bc.setColorStatus(bc.metrics.TonerStatus, color, status, statusValue)
 	}
 
 	// Update drum level metrics
@@ -1186,11 +1185,7 @@ func (bc *BrotherCollector) collectBrotherMaintenanceData(ctx context.Context) e
 		// Set drum status based on level
 		status, statusValue := calculateStatusFromLevel(float64(level))
 
-		bc.metrics.DrumStatus.With(prometheus.Labels{
-			"host":   bc.config.Printer.Host,
-			"color":  color,
-			"status": status,
-		}).Set(statusValue)
+		bc.setColorStatus(bc.metrics.DrumStatus, color, status, statusValue)
 	}
 
 	collectDuration := time.Since(collectStart)
@@ -1599,11 +1594,7 @@ func (bc *BrotherCollector) collectInkjetMetrics(ctx context.Context) error {
 			// Set status based on level
 			status, statusValue := calculateStatusFromLevel(percentage)
 
-			bc.metrics.InkStatus.With(prometheus.Labels{
-				"host":   bc.config.Printer.Host,
-				"color":  color,
-				"status": status,
-			}).Set(statusValue)
+			bc.setColorStatus(bc.metrics.InkStatus, color, status, statusValue)
 
 			colorsCollected++
 
@@ -1693,29 +1684,26 @@ func (bc *BrotherCollector) collectPaperTrayStatus(ctx context.Context) error {
 			return nil
 		}
 
-		// Map status codes
+		// prtInputCurrentLevel: sheets left, -3 for "some", -2 for unknown
 		var (
 			statusStr   string
 			statusValue float64
 		)
 
-		switch status {
-		case 3: // normal
+		switch {
+		case status == -3 || status > 0:
 			statusStr = "ok"
 			statusValue = 1.0
-		case 4: // empty
+		case status == 0:
 			statusStr = "empty"
-			statusValue = 0.0
-		case 5: // low
-			statusStr = "low"
-			statusValue = 0.0
 		default:
 			statusStr = "unknown"
-			statusValue = 0.0
 		}
 
 		parseDuration := time.Since(parseStart)
 
+		// Status is a label, so drop the previous one.
+		bc.metrics.PaperTrayStatus.DeletePartialMatch(prometheus.Labels{"host": bc.config.Printer.Host, "tray": "main"})
 		bc.metrics.PaperTrayStatus.With(prometheus.Labels{
 			"host":   bc.config.Printer.Host,
 			"tray":   "main",
