@@ -2,6 +2,7 @@ package collectors
 
 import (
 	"context"
+	"maps"
 	"net"
 	"testing"
 
@@ -17,6 +18,8 @@ import (
 // fakePrinter answers SNMP gets with the integers in values.
 func fakePrinter(t *testing.T, values map[string]int) *gosnmp.GoSNMP {
 	t.Helper()
+
+	values = maps.Clone(values) // the test changes its map between collections
 
 	conn, err := net.ListenUDP("udp", &net.UDPAddr{IP: net.IPv4(127, 0, 0, 1)})
 	if err != nil {
