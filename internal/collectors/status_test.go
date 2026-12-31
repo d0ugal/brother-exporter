@@ -27,6 +27,7 @@ func fakePrinter(t *testing.T, values map[string]int) *gosnmp.GoSNMP {
 
 	go func() {
 		buf := make([]byte, 4096)
+		decoder := &gosnmp.GoSNMP{Version: gosnmp.Version2c}
 
 		for {
 			n, addr, err := conn.ReadFromUDP(buf)
@@ -34,7 +35,7 @@ func fakePrinter(t *testing.T, values map[string]int) *gosnmp.GoSNMP {
 				return
 			}
 
-			req, err := gosnmp.Default.SnmpDecodePacket(buf[:n])
+			req, err := decoder.SnmpDecodePacket(buf[:n])
 			if err != nil {
 				continue
 			}
