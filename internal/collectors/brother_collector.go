@@ -399,6 +399,14 @@ func (bc *BrotherCollector) collectMetrics(ctx context.Context) {
 	// SNMP is UDP, so a successful connect does not mean the printer answered.
 	bc.setConnectionStatus(!printerUnreachable(infoFailed, statusFailed, uptimeFailed))
 
+	// Each further request would wait for its own timeouts, and the last status
+	// says nothing about a printer that is off.
+	if printerUnreachable(infoFailed, statusFailed, uptimeFailed) {
+		bc.metrics.PrinterStatus.DeletePartialMatch(prometheus.Labels{"host": bc.config.Printer.Host})
+
+		return
+	}
+
 	// Collect Brother-specific metrics (these work better than standard MIB)
 	if err := bc.collectBrotherSpecificMetrics(spanCtx); err != nil {
 		bc.handleCollectionError(err, "brother_metrics")
@@ -597,7 +605,13 @@ func (bc *BrotherCollector) collectPrinterInfo(ctx context.Context) error {
 			continue
 		}
 
-		value := string(variable.Value.([]byte))
+		raw, ok := variable.Value.([]byte)
+		if !ok {
+			slog.Warn("Printer information is not text", "name", variable.Name, "type", fmt.Sprintf("%T", variable.Value))
+			continue
+		}
+
+		value := string(raw)
 
 		// Remove leading dot from OID name for comparison
 		oidName := strings.TrimPrefix(variable.Name, ".")
@@ -647,7 +661,9 @@ func (bc *BrotherCollector) collectPrinterInfo(ctx context.Context) error {
 		}
 	}
 
-	// Set printer info metric
+	// Set printer info metric. The firmware version is a label and changes with
+	// an update, so drop the previous series.
+	bc.metrics.PrinterInfo.DeletePartialMatch(prometheus.Labels{"host": bc.config.Printer.Host})
 	bc.metrics.PrinterInfo.With(prometheus.Labels{
 		"host":     bc.config.Printer.Host,
 		"model":    model,
