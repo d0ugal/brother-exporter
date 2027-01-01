@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.12.139](https://github.com/d0ugal/brother-exporter/compare/v1.12.138...v1.12.139) (2027-01-01)
+
+
+### Bug Fixes
+
+* read printer and tray status correctly and drop stale statuses ([951ad77](https://github.com/d0ugal/brother-exporter/commit/951ad778e90851746fbd76919ae18923fdf5578f))
+* Update module github.com/cloudwego/base64x to v0.1.8 ([df11207](https://github.com/d0ugal/brother-exporter/commit/df1120778f14478878d3b02f758ae02d81f1a884))
+* Update module github.com/d0ugal/promexporter to v1.14.80 ([1830393](https://github.com/d0ugal/brother-exporter/commit/1830393365d7719efe4eed534cf48c3dc303c886))
+* Update module github.com/gin-contrib/sse to v1.3.0 ([b98843a](https://github.com/d0ugal/brother-exporter/commit/b98843a9e56a09566fddf864e08d2136f698561d))
+
 ## [1.12.138](https://github.com/d0ugal/brother-exporter/compare/v1.12.137...v1.12.138) (2026-12-28)
 
 
