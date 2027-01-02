@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.12.140](https://github.com/d0ugal/brother-exporter/compare/v1.12.139...v1.12.140) (2027-01-02)
+
+
+### Bug Fixes
+
+* stop after the first probes when the printer is off ([d7d502c](https://github.com/d0ugal/brother-exporter/commit/d7d502cfcd28ec79c8e7715a3f5e764222b06f1b))
+* Update module github.com/d0ugal/promexporter to v1.14.81 ([283559a](https://github.com/d0ugal/brother-exporter/commit/283559a1172f8695d1a4e5ec57a5f0fd26e05a87))
+
 ## [1.12.139](https://github.com/d0ugal/brother-exporter/compare/v1.12.138...v1.12.139) (2027-01-01)
 
 
